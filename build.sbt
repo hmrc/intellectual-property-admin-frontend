@@ -51,7 +51,12 @@ lazy val root = (project in file("."))
     ),
     scalafmtOnCompile := true,
     libraryDependencies ++= AppDependencies(),
-    excludeDependencies += ExclusionRule("org.lz4", "lz4-java"),
+    excludeDependencies ++= Seq(
+      ExclusionRule("com.rabbitmq", "amqp-client"),
+      ExclusionRule("io.netty", "netty-codec-base"),
+      ExclusionRule("io.netty", "netty-handler"),
+      ExclusionRule("io.jsonwebtoken", "jjwt-impl")
+    ),
     retrieveManaged := true,
     pipelineStages := Seq(digest),
     // below line required to force asset pipeline to operate in dev rather than only prod
