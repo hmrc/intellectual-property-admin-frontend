@@ -55,7 +55,6 @@ lazy val root = (project in file("."))
       ExclusionRule("com.rabbitmq", "amqp-client"),
       ExclusionRule("io.netty", "netty-codec-base"),
       ExclusionRule("io.netty", "netty-handler"),
-      ExclusionRule("io.jsonwebtoken", "jjwt-impl")
     ),
     retrieveManaged := true,
     pipelineStages := Seq(digest),
